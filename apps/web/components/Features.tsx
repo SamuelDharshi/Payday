@@ -22,8 +22,8 @@ export function Features({ agents, chainId }: Props) {
         Set. Swap. <span className="text-accent">Settle.</span>
       </h2>
 
-      <div className="mx-auto mt-16 grid max-w-[1130px] gap-5 md:grid-cols-2">
-        <article className="panel flex flex-col gap-6 p-8">
+      <div className="mx-auto mt-16 grid max-w-[1130px] grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
+        <article className="panel flex min-w-0 flex-col gap-6 p-6 sm:p-8">
           <div>
             <h3 className="h3">Set the limits.</h3>
             <p className="mt-4 text-ink/75">
@@ -50,7 +50,7 @@ export function Features({ agents, chainId }: Props) {
           </div>
         </article>
 
-        <article className="panel flex flex-col gap-6 p-8">
+        <article className="panel flex min-w-0 flex-col gap-6 p-6 sm:p-8">
           <div>
             <h3 className="h3">Swap at a live rate.</h3>
             <p className="mt-4 text-ink/75">
@@ -62,7 +62,7 @@ export function Features({ agents, chainId }: Props) {
           </Suspense>
         </article>
 
-        <article className="panel grid gap-8 p-8 md:col-span-2 md:grid-cols-[1fr_1.2fr] md:items-center">
+        <article className="panel grid min-w-0 gap-8 p-6 sm:p-8 md:col-span-2 md:grid-cols-[1fr_1.2fr] md:items-center">
           <div>
             <h3 className="h3">Agents you can look up.</h3>
             <p className="mt-4 max-w-sm text-ink/75">
@@ -76,7 +76,7 @@ export function Features({ agents, chainId }: Props) {
               <ArrowRight size={16} className="transition-transform duration-150 group-hover:translate-x-0.5" />
             </Link>
           </div>
-          <div className="panel-inset p-4">
+          <div className="panel-inset min-w-0 overflow-hidden p-3 sm:p-4">
             <span className="label">Newest on the registry</span>
             {agents.length > 0 ? (
               <ul className="mt-2 divide-y divide-line">

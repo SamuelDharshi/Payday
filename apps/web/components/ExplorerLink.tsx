@@ -27,7 +27,7 @@ export function ExplorerLink({ chainId, kind, value }: Props) {
         href={href}
         target="_blank"
         rel="noreferrer"
-        className="tabular inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-sm text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent"
+        className="tabular inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-1 text-sm text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent"
       >
         {shorten(value)}
         <ExternalLink size={13} aria-hidden="true" />
