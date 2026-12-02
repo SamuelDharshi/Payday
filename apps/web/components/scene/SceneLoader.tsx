@@ -16,6 +16,8 @@ export function SceneLoader({ endTrigger }: { endTrigger: string }) {
       ScrollTrigger.create({
         trigger: endTrigger,
         start: "top 85%",
+        // Measured last, after the pinned section has added its scroll space.
+        refreshPriority: -1,
         onEnter: () => (sceneState.visible = 0),
         onLeaveBack: () => {
           sceneState.visible = 1;
@@ -23,7 +25,11 @@ export function SceneLoader({ endTrigger }: { endTrigger: string }) {
         },
       });
     });
-    return () => ctx.revert();
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => {
+      cancelAnimationFrame(frame);
+      ctx.revert();
+    };
   }, [endTrigger]);
 
   return <Scene />;
