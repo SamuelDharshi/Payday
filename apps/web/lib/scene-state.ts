@@ -6,5 +6,9 @@ export const sceneState = {
   flow: 0,
   /** Whole-page scroll progress, 0 to 1. */
   page: 0,
+  /** Canvas opacity target: 1 on the hero and flow section, 0 after. */
+  visible: 1,
   reducedMotion: false,
+  /** Set by the canvas so the page can restart rendering after it paused. */
+  wake: undefined as (() => void) | undefined,
 };

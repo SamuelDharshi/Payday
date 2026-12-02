@@ -2,6 +2,7 @@
 
 import { Canvas } from "@react-three/fiber";
 import { Coins } from "./Coins";
+import { Fade } from "./Fade";
 import { PayMark } from "./PayMark";
 
 /** One fixed canvas behind the landing page. One WebGL context for the whole page. */
@@ -18,6 +19,7 @@ export default function Scene() {
         <pointLight position={[-5, -2, 3]} intensity={30} color="#fcff52" distance={14} />
         <PayMark />
         <Coins />
+        <Fade />
       </Canvas>
     </div>
   );
