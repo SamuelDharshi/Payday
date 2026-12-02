@@ -9,6 +9,8 @@ export type ProofEvent = { label: string; kind: EventKind; tx?: string };
 export type Proof = {
   chainId: number;
   router?: string;
+  /** Parsed from the recorded setup step, so it always matches the run. */
+  limits: { cap: string; period: string; allowance: string } | null;
   events: ProofEvent[];
   refused: number;
   reverted: number;
@@ -43,6 +45,7 @@ export function getProof(): Proof | null {
   }
   const events: ProofEvent[] = [];
   let router: string | undefined;
+  let limits: Proof["limits"] = null;
   for (const entry of raw) {
     for (const [pattern, kind, name] of RULES) {
       const match = pattern.exec(entry.step);
@@ -50,11 +53,14 @@ export function getProof(): Proof | null {
       events.push({ kind, label: typeof name === "function" ? name(match) : name, tx: entry.tx });
       break;
     }
+    const set = /router cap (\d+) per (\d+) days, allowance (\d+)/.exec(entry.step);
+    if (set) limits = { cap: set[1]!, period: set[2]!, allowance: set[3]! };
     router ??= /^deploy PayoutRouter\S* at (0x[0-9a-fA-F]{40})/.exec(entry.step)?.[1];
   }
   return {
     chainId: 11142220,
     router,
+    limits,
     events,
     refused: events.filter((event) => event.kind === "refused").length,
     reverted: events.filter((event) => event.kind === "reverted").length,

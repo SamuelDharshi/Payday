@@ -9,17 +9,17 @@ const KIND: Record<EventKind, { label: string; bar: string; dot: string; row: nu
   revoke: { label: "Revoked", bar: "bg-ink text-accent-ink", dot: "bg-ink", row: 5 },
 };
 
-const LIMITS = [
-  ["Router cap", "100 per 30 days"],
-  ["Allowance", "500"],
-  ["Recipients listed", "1"],
-  ["Session key", "1 hour"],
-];
 
 /** An app window built from the real Celo Sepolia run: what the agent did and what the wallet refused. */
 export function ProofWindow({ proof }: { proof: Proof }) {
   const activity = proof.events.filter((event) => event.kind !== "setup");
   const columns = proof.events.length;
+  const limitRows = proof.limits
+    ? [
+        ["Router cap", `${proof.limits.cap} per ${proof.limits.period} days`],
+        ["Allowance", proof.limits.allowance],
+      ]
+    : [];
 
   return (
     <div className="panel mx-auto mt-16 w-full max-w-[1130px] overflow-hidden text-left">
@@ -32,7 +32,7 @@ export function ProofWindow({ proof }: { proof: Proof }) {
         <span className="label">Wallet · Celo Sepolia</span>
       </div>
 
-      <div className="grid gap-3 px-3 pb-3 lg:grid-cols-[1fr_300px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-3 pb-3 lg:grid-cols-[minmax(0,1fr)_300px]">
         <section className="panel-inset p-4" aria-label="Session activity">
           <div className="flex items-center justify-between">
             <span className="label">Session activity</span>
@@ -58,11 +58,11 @@ export function ProofWindow({ proof }: { proof: Proof }) {
           </ul>
         </section>
 
-        <div className="grid gap-3">
+        <div className="grid min-w-0 gap-3">
           <section className="panel-inset p-4" aria-label="Limits">
             <span className="label">Limits</span>
             <dl className="mt-3 grid gap-2.5 text-sm">
-              {LIMITS.map(([name, value]) => (
+              {limitRows.map(([name, value]) => (
                 <div key={name} className="flex items-center justify-between gap-3">
                   <dt className="text-muted">{name}</dt>
                   <dd className="tabular rounded-md bg-surface-2 px-2.5 py-1">{value}</dd>
@@ -89,7 +89,7 @@ export function ProofWindow({ proof }: { proof: Proof }) {
         </div>
       </div>
 
-      <section className="panel-inset m-3 mt-0 overflow-x-auto p-4" aria-label="Timeline">
+      <section className="panel-inset m-3 mt-0 hidden overflow-x-auto p-4 md:block" aria-label="Timeline">
         <span className="label">Actions</span>
         <div
           className="mt-3 grid min-w-[620px] items-center gap-x-1 gap-y-2"
