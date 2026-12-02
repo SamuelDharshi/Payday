@@ -6,6 +6,7 @@ import { celoSepolia } from "viem/chains";
 import { PAYOUT_SIGNATURE, sessionPermissions } from "../src/altana";
 import { attributionCode, hasSuffix, withSuffix } from "../src/attribution";
 import { loadSettings, requirePrivateKey } from "../src/env";
+import { parseRegistration } from "../src/agents";
 import { buildRegistration, toDataUri } from "../src/erc8004";
 import { buildAndSendTx, sendExpectingRevert } from "../src/tx";
 
@@ -117,5 +118,40 @@ describe("session permissions", () => {
       { to: "0x000000000000000000000000000000000000bEEF" },
     ]);
     expect(permissions.spend).toHaveLength(2);
+  });
+});
+
+describe("parseRegistration", () => {
+  const encode = (value: unknown) => `data:application/json;base64,${Buffer.from(JSON.stringify(value)).toString("base64")}`;
+
+  it("reads an inline registration and keeps only https services", () => {
+    const parsed = parseRegistration(
+      encode({
+        name: "  Scout  ",
+        description: "Finds things",
+        services: [
+          { name: "web", endpoint: "https://scout.example" },
+          { name: "bad", endpoint: "javascript:alert(1)" },
+        ],
+      }),
+    );
+    expect(parsed).toMatchObject({ name: "Scout", source: "inline", active: true });
+    expect(parsed.services).toEqual([{ name: "web", endpoint: "https://scout.example" }]);
+  });
+
+  it("never treats a remote URI as readable", () => {
+    expect(parseRegistration("https://internal.example/agent.json")).toMatchObject({
+      name: "Unnamed agent",
+      source: "external",
+    });
+  });
+
+  it("survives malformed data", () => {
+    expect(parseRegistration("data:application/json;base64,!!!").source).toBe("external");
+  });
+
+  it("round-trips what the registration builder produces", () => {
+    const uri = toDataUri(buildRegistration({ chainId: 11142220, name: "Kobo", description: "Pays in naira" }));
+    expect(parseRegistration(uri)).toMatchObject({ name: "Kobo", description: "Pays in naira" });
   });
 });

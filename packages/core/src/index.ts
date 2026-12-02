@@ -6,3 +6,4 @@ export * from "./tx";
 export * from "./altana";
 export * from "./textile";
 export * from "./erc8004";
+export * from "./agents";
