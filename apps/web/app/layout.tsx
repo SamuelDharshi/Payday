@@ -1,12 +1,31 @@
+import type { Metadata, Viewport } from "next";
+import { GeistMono } from "geist/font/mono";
+import { GeistPixelSquare } from "geist/font/pixel";
+import { Bricolage_Grotesque, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
+import { Navbar } from "../components/Navbar";
 import "./globals.css";
 
-export const metadata = { title: "Payday" };
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
+const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space", display: "swap" });
+
+export const metadata: Metadata = {
+  title: { default: "Payday", template: "%s · Payday" },
+  description: "Pay your team in local currency. An agent sends the money, your wallet sets the limits.",
+  icons: { icon: "/favicon.svg" },
+  openGraph: { title: "Payday", description: "Pay your team in local currency.", type: "website" },
+};
+
+export const viewport: Viewport = { themeColor: "#0a0c0b" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const fonts = [bricolage.variable, space.variable, GeistMono.variable, GeistPixelSquare.variable].join(" ");
   return (
-    <html lang="en">
-      <body className="mx-auto max-w-xl p-6 font-sans">{children}</body>
+    <html lang="en" className={fonts}>
+      <body>
+        <Navbar />
+        {children}
+      </body>
     </html>
   );
 }
