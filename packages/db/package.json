@@ -1,0 +1,12 @@
+{
+  "name": "@payday/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "prisma validate"
+  },
+  "devDependencies": {
+    "prisma": "7.10.1"
+  }
+}

@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum IntentStatus {
+  DRAFT
+  AWAITING_APPROVAL
+  WAITING
+  SWAPPING
+  SWAPPED
+  PAYING
+  PAID
+  REFUSED
+  FAILED
+}
+
+enum DecisionKind {
+  PAY_NOW
+  WAIT
+  REFUSE
+}
+
+model Wallet {
+  id           String      @id @default(cuid())
+  network      String
+  address      String
+  payoutRouter String?
+  createdAt    DateTime    @default(now())
+  recipients   Recipient[]
+  sessions     Session[]
+  intents      Intent[]
+
+  @@unique([network, address])
+}
+
+model Recipient {
+  id         String    @id @default(cuid())
+  walletId   String
+  wallet     Wallet    @relation(fields: [walletId], references: [id])
+  handle     String
+  address    String
+  approvedAt DateTime?
+  intents    Intent[]
+
+  @@unique([walletId, handle])
+}
+
+model Session {
+  id                  String    @id @default(cuid())
+  walletId            String
+  wallet              Wallet    @relation(fields: [walletId], references: [id])
+  publicKey           String    @unique
+  encryptedPrivateKey String
+  permissions         Json
+  expiresAt           DateTime
+  grantTxHash         String?
+  revokedAt           DateTime?
+  revokeTxHash        String?
+}
+
+model Intent {
+  id             String        @id @default(cuid())
+  walletId       String
+  wallet         Wallet        @relation(fields: [walletId], references: [id])
+  recipientId    String
+  recipient      Recipient     @relation(fields: [recipientId], references: [id])
+  // atomic units as decimal strings
+  sellAmount     String
+  sellToken      String
+  buyToken       String
+  buyAmount      String?
+  status         IntentStatus  @default(DRAFT)
+  quote          Json?
+  decision       DecisionKind?
+  decisionReason String?
+  decisionInputs Json?
+  swapTxHash     String?       @unique
+  payoutTxHash   String?       @unique
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
