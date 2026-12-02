@@ -3,6 +3,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistPixelSquare } from "geist/font/pixel";
 import { Bricolage_Grotesque, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
+import { Frame } from "../components/Frame";
 import { Navbar } from "../components/Navbar";
 import "./globals.css";
 
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={fonts}>
       <body>
+        <Frame />
         <Navbar />
         {children}
       </body>
