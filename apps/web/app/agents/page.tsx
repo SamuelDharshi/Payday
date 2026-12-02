@@ -14,10 +14,10 @@ export default async function AgentsPage() {
 
   return (
     <>
-      <main className="mx-auto min-h-svh w-full max-w-[1100px] px-4 pt-32 pb-24">
+      <main className="mx-auto min-h-svh w-full max-w-[1100px] px-4 pt-44 pb-24">
         <header className="enter flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-display text-[clamp(2rem,5vw,3.2rem)] leading-tight">Agents</h1>
+            <h1 className="h2">Agents</h1>
             <p className="mt-2 text-muted">
               Recent registrations on {CHAIN_NAMES[chainId] ?? "Celo"}, read from the ERC-8004 registry.
             </p>
