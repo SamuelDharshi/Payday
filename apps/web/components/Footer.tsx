@@ -3,7 +3,7 @@ import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="relative z-10 overflow-hidden border-t border-line bg-bg">
+    <footer className="relative z-10 overflow-hidden border-t border-line">
       <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-muted">
         <span className="inline-flex items-center gap-2 text-ink">
           <Logo size={20} className="text-accent" />
@@ -28,7 +28,7 @@ export function Footer() {
       </div>
       <p
         aria-hidden="true"
-        className="pointer-events-none -mb-[0.18em] select-none text-center font-display text-[clamp(5rem,26vw,22rem)] leading-none text-ink/[0.05]"
+        className="pointer-events-none select-none pb-6 text-center font-display font-semibold tracking-tighter text-[clamp(5rem,24vw,21rem)] leading-[1.1] text-ink/[0.05]"
       >
         Payday
       </p>
