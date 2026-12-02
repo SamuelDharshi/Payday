@@ -32,18 +32,22 @@ export function PayMark() {
   const geometry = useMemo(buildGeometry, []);
   const { viewport, pointer } = useThree();
   const spin = useRef(0);
+  const placed = useRef(false);
 
   useFrame((_, delta) => {
     const node = group.current;
     if (!node) return;
     const wide = viewport.width > 7;
-    const targetX = wide ? viewport.width * 0.22 : 0;
-    const targetY = wide ? 0 : viewport.height * 0.18;
+    const heroX = wide ? viewport.width * 0.25 : 0;
+    const flowX = wide ? viewport.width * 0.22 : 0;
+    const heroY = wide ? 0 : viewport.height * 0.27;
+    const flowY = wide ? 0 : viewport.height * 0.1;
     const away = sceneState.mix;
-    const t = 1 - Math.exp(-delta * 3);
-    node.position.x += (targetX * (1 - away) - node.position.x) * t;
-    node.position.y += (targetY * (1 - away) + Math.sin(performance.now() / 1600) * 0.08 - node.position.y) * t;
-    const scale = (1 - away * 0.78) * (wide ? 1 : 0.8);
+    const t = placed.current ? 1 - Math.exp(-delta * 3) : 1; // first frame lands on target, no visible shrink
+    placed.current = true;
+    node.position.x += (heroX + (flowX - heroX) * away - node.position.x) * t;
+    node.position.y += (heroY + (flowY - heroY) * away + Math.sin(performance.now() / 1600) * 0.08 - node.position.y) * t;
+    const scale = (1 - away * 0.78) * (wide ? 0.58 : 0.4);
     node.scale.setScalar(node.scale.x + (scale - node.scale.x) * t);
     if (!sceneState.reducedMotion) spin.current += delta * 0.35;
     node.rotation.y += (spin.current + pointer.x * 0.5 - node.rotation.y) * t;
