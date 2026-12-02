@@ -85,7 +85,7 @@ export function RegisterFlow({ chainId, attributionCode }: Props) {
       setAccount(getAddress(address!));
       setStep(1);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message.split("\n")[0] : "Could not connect.");
+      setMessage((error instanceof Error ? error.message.split("\n")[0] : undefined) ?? "Could not connect.");
     } finally {
       setBusy(false);
     }
@@ -129,7 +129,7 @@ export function RegisterFlow({ chainId, attributionCode }: Props) {
       setResult({ agentId: event ? event.args.agentId.toString() : "?", hash });
       setStep(3);
     } catch (error) {
-      const text = error instanceof Error ? error.message.split("\n")[0] : "The transaction failed.";
+      const text = (error instanceof Error ? error.message.split("\n")[0] : undefined) ?? "The transaction failed.";
       setMessage(/rejected|denied/i.test(text) ? "You rejected the request in your wallet." : text);
     } finally {
       setBusy(false);
