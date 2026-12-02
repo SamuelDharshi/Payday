@@ -1,0 +1,10 @@
+/** Shared between the scroll driver (DOM side) and the 3D scene (render loop). Plain numbers, no React state. */
+export const sceneState = {
+  /** 1 while the pinned flow section is on screen, else 0. The scene eases toward it. */
+  mix: 0,
+  /** Scroll progress inside the pinned flow section, 0 to 1. */
+  flow: 0,
+  /** Whole-page scroll progress, 0 to 1. */
+  page: 0,
+  reducedMotion: false,
+};
