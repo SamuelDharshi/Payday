@@ -12,9 +12,12 @@ export const identityRegistryAbi = parseAbi([
   "event Registered(uint256 indexed agentId, string agentURI, address indexed owner)",
 ]);
 
-type Input = { chainId: number; agentId?: bigint; appUrl?: string };
+type Input = { chainId: number; agentId?: bigint; appUrl?: string; name?: string; description?: string };
 
-export function buildRegistration({ chainId, agentId, appUrl }: Input) {
+const DEFAULT_DESCRIPTION =
+  "Pays a team's contributors in local stablecoin from the owner's wallet, within limits enforced onchain.";
+
+export function buildRegistration({ chainId, agentId, appUrl, name, description }: Input) {
   const registry = IDENTITY_REGISTRY[chainId];
   if (!registry) throw new Error(`No ERC-8004 identity registry for chain ${chainId}`);
   // Only publish an endpoint other people can actually reach.
@@ -22,9 +25,8 @@ export function buildRegistration({ chainId, agentId, appUrl }: Input) {
 
   return {
     type: "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
-    name: "Payday",
-    description:
-      "Pays a team's contributors in local stablecoin from the owner's wallet, within limits enforced onchain.",
+    name: name?.trim() || "Payday",
+    description: description?.trim() || DEFAULT_DESCRIPTION,
     services,
     x402Support: false,
     active: true,
@@ -34,5 +36,9 @@ export function buildRegistration({ chainId, agentId, appUrl }: Input) {
 }
 
 export function toDataUri(registration: ReturnType<typeof buildRegistration>): string {
-  return `data:application/json;base64,${Buffer.from(JSON.stringify(registration)).toString("base64")}`;
+  // TextEncoder + btoa work in the browser and in Node.
+  const bytes = new TextEncoder().encode(JSON.stringify(registration));
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return `data:application/json;base64,${btoa(binary)}`;
 }

@@ -4,7 +4,11 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./erc8004": "./src/erc8004.ts",
+    "./attribution": "./src/attribution.ts",
+    "./tx": "./src/tx.ts",
+    "./agents": "./src/agents.ts"
   },
   "dependencies": {
     "@altananetwork/sdk": "1.2.0",
