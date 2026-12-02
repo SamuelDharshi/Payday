@@ -1,0 +1,36 @@
+{
+  "name": "payday",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "packageManager": "pnpm@10.33.2",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && pnpm -r --if-present run typecheck",
+    "test": "vitest run",
+    "test:contracts": "forge test --root contracts",
+    "secrets:check": "node scripts/secret-scan.mjs",
+    "wallets:testnet": "tsx scripts/new-testnet-wallets.ts",
+    "balances": "tsx scripts/balances.ts",
+    "quote": "tsx scripts/quote-preview.ts",
+    "register:agent": "tsx scripts/register-agent.ts",
+    "e2e:altana":"forge build --root contracts && tsx scripts/altana-testnet.ts"
+  },
+  "dependencies": {
+    "@altananetwork/sdk": "1.2.0",
+    "@celo/attribution-tags": "0.7.0",
+    "viem": "2.58.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.7",
+    "eslint": "^9.39.5",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12"
+  }
+}
