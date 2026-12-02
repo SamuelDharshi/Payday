@@ -26,8 +26,15 @@ export type AgentSummary = {
 const NAME_MAX = 60;
 const DESCRIPTION_MAX = 280;
 
+const isControl = (char: string) => {
+  const code = char.charCodeAt(0);
+  return code < 32 || code === 127;
+};
+
 const clean = (value: unknown, max: number): string =>
-  typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max) : "";
+  typeof value === "string"
+    ? Array.from(value, (char) => (isControl(char) ? " " : char)).join("").trim().slice(0, max)
+    : "";
 
 /**
  * Reads a registration file. Only inline `data:` URIs are decoded: a URI on chain is

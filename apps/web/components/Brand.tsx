@@ -13,7 +13,6 @@ export function Brand({ brand, size = 28, label = false }: Props) {
         }`}
         style={{ width: size, height: size }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={label ? "" : name} width={size} height={size} className="size-full object-contain" />
       </span>
       {label && <span className="text-sm text-ink">{name}</span>}
